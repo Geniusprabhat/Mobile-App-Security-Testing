@@ -1,0 +1,32 @@
+{% extends "base/base_layout.html" %}
+{% load mobsf_tags %}
+ {% block sidebar_option %}
+      sidebar-collapse
+{% endblock %}
+{% block content %}
+<div class="content-wrapper">
+  <div class="content-header">
+  </div>
+   <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-12">
+            <div class="card">
+              <div class="card-body">
+                <h1>About {{ product_name }}</h1>
+              
+                  <p class="lead">
+                    <strong>{{ product_name }}</strong> ({{ product_tagline }}) is a security testing platform for mobile applications on Android, iOS, and Windows Mobile. Use it for app security reviews, penetration testing, malware analysis, and privacy checks. Static analysis supports APK, IPA, APPX, and source bundles; dynamic analysis supports Android and iOS with runtime and network insight. REST APIs and automation fit CI/CD workflows.
+                 </p>
+                  <p><strong>Deployment administrator:</strong> {% instance_owner_name %}</p>
+                  <p><small>Based on the open-source <a href="https://github.com/MobSF/Mobile-Security-Framework-MobSF" rel="noopener noreferrer">MobSF</a> project. Upstream authors and collaborators are listed there.</small></p>
+                  <h2>Active Collaborators</h2>
+                    <p><a href="//github.com/magaofei">Magaofei</a></p>
+                    <p><a href="//github.com/matandobr">Matan Dobrushin</a></p>
+                    <p><a href="//github.com/superpoussin22">Vincent Nadal</a></p>
+          </div>
+        </div>
+       </div>
+     </div>
+    </div>
+</div>
+{% endblock %}
