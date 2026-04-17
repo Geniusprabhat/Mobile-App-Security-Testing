@@ -7,6 +7,128 @@ Mobile Security Framework (MobSF) is a security research platform for mobile app
 
 Made with ![Love](https://cloud.githubusercontent.com/assets/4301109/16754758/82e3a63c-4813-11e6-9430-6015d98aeaab.png) in India
 
+**This fork:** [Mobile-App-Security-Testing](https://github.com/Geniusprabhat/Mobile-App-Security-Testing) — mobile app security testing (static/dynamic analysis, JADX, permissions, APIs) built on [MobSF](https://github.com/MobSF/Mobile-Security-Framework-MobSF).
+
+---
+
+## Installation (from scratch)
+
+### What you need (all platforms)
+
+| Requirement | Notes |
+|-------------|--------|
+| **Python 3.10 or 3.11** | The included `setup.bat` / `setup.sh` enforce this range. If you use another version, run `poetry install` yourself after fixing any script checks. |
+| **Java JDK** (17+ recommended) | Used for Android APK analysis (jadx and related tooling). |
+| **Git** | To clone this repository. |
+
+**Clone the repository (any OS):**
+
+```bash
+git clone https://github.com/Geniusprabhat/Mobile-App-Security-Testing.git
+cd Mobile-App-Security-Testing
+```
+
+### Windows (native)
+
+1. Install **[Python 3.10 or 3.11](https://www.python.org/downloads/windows/)** (64-bit). During setup, enable **Add Python to PATH**.
+
+2. Install **OpenSSL (Win64, full / non-light)** from [Win32/Win64 OpenSSL](https://slproweb.com/products/Win32OpenSSL.html). The bundled `setup.bat` looks for:  
+   `C:\Program Files\OpenSSL-Win64\bin\openssl.exe`
+
+3. Install **[Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)** (Desktop development with C++, or MSVC v14). `setup.bat` checks for Visual Studio under `C:\Program Files (x86)\Microsoft Visual Studio`.
+
+4. Install a **Java JDK** (e.g. [Eclipse Temurin](https://adoptium.net/)) and ensure `java` is on your `PATH`.
+
+5. In **Command Prompt** or **PowerShell**, from the project folder:
+
+   ```bat
+   setup.bat
+   ```
+
+6. **Optional — PDF reports:** Install [wkhtmltopdf for Windows](https://wkhtmltopdf.org/downloads.html) and add it to your `PATH`.
+
+7. **Start the server:**
+
+   ```bat
+   run.bat
+   ```
+
+   Open **http://127.0.0.1:8000** in your browser.  
+   (`run.bat` uses **Waitress** on Windows.)
+
+### Linux (native)
+
+Example for **Debian/Ubuntu**; adjust package names on Fedora/Arch.
+
+1. Install system dependencies:
+
+   ```bash
+   sudo apt update
+   sudo apt install -y build-essential git python3 python3-dev python3-pip python3-venv \
+     libssl-dev libffi-dev libxml2-dev libxslt1-dev libjpeg-dev zlib1g-dev \
+     default-jdk-headless wkhtmltopdf
+   ```
+
+2. Ensure **Python 3.10 or 3.11** is the one you use for setup (use distro packages or [deadsnakes](https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa) on Ubuntu if needed).
+
+3. From the project directory:
+
+   ```bash
+   chmod +x setup.sh run.sh scripts/*.sh
+   ./setup.sh
+   ./run.sh
+   ```
+
+   To listen on IPv4 only on port 8000:
+
+   ```bash
+   ./run.sh 127.0.0.1:8000
+   ```
+
+   (`run.sh` uses **Gunicorn** on Linux.)
+
+4. Open **http://127.0.0.1:8000** (or your chosen host/port).
+
+### Linux — Docker (recommended if Docker is available)
+
+From the repository root:
+
+```bash
+docker build -t mobile-app-security-testing .
+docker run -it --rm -p 8000:8000 mobile-app-security-testing
+```
+
+Then open **http://127.0.0.1:8000**.
+
+Optional **PostgreSQL** stack:
+
+```bash
+docker compose up --build
+```
+
+Volumes in `docker-compose.yml` use `$HOME/MobSF/` for data; adjust if you prefer another path.
+
+### Termux (Android, experimental)
+
+**MobSF is not officially supported on Termux.** Building Python packages such as `lief` and `lxml` on-device is slow and may fail on low-RAM phones.
+
+**Recommended:** Run MobSF on **Windows** or **Linux** (or a VPS). On the same Wi‑Fi, open `http://<PC_LAN_IP>:8000` in the phone browser, or from Termux use SSH port forwarding:
+
+```bash
+ssh -L 8000:127.0.0.1:8000 user@your-linux-server
+```
+
+Then browse to **http://127.0.0.1:8000** on the phone.
+
+**Advanced (may fail):** Install [Termux](https://github.com/termux/termux-app) from **F-Droid**, then use `proot-distro` to run **Debian/Ubuntu** inside Termux and follow the **Linux (native)** steps inside that environment. Expect long compile times and possible errors.
+
+### After installation
+
+- Configuration and API key live under **`~/.MobSF/`** (Windows: **`%USERPROFILE%\.MobSF`**).
+- Upstream feature and API documentation: [MobSF documentation](https://mobsf.github.io/docs/).
+
+---
+
 [![python](https://img.shields.io/badge/python-3.10+-blue.svg?logo=python&labelColor=yellow)](https://www.python.org/downloads/)
 [![PyPI version](https://badge.fury.io/py/mobsf.svg)](https://badge.fury.io/py/mobsf)
 [![platform](https://img.shields.io/badge/platform-osx%2Flinux%2Fwindows-green.svg)](https://github.com/MobSF/Mobile-Security-Framework-MobSF/)
